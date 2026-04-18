@@ -1,0 +1,32 @@
+--- /disk/r086/metctm1/cesm1_2_2/models/ocn/pop2/source/baroclinic.F90	2014-12-19 11:18:30.000000000 +0800
++++ /home/metctm1/array86/work/b1850_nudge/SourceMods/src.pop2/baroclinic.F90	2026-04-16 14:08:43.979882353 +0800
+@@ -55,6 +55,7 @@
+    use forcing_fields, only: STF, SMF, lsmft_avail, SMFT, TFW
+    use forcing_shf, only: SHF_QSW
+    use forcing_sfwf, only: lfw_as_salt_flx
++   use forcing_ocncurr, only: lcurr_nudge, ocncurr_nudge_init, ocncurr_nudge_uv
+    use sw_absorption, only:  add_sw_absorb
+    use forcing_pt_interior, only: set_pt_interior
+    use forcing_s_interior, only: set_s_interior
+@@ -422,6 +423,10 @@
+ !-----------------------------------------------------------------------
+ !EOC
+ 
++
++ ! === Ocean current nudging init ===
++   call ocncurr_nudge_init()
++ ! === End nudging init ===
+  call flushm (stdout)
+ 
+  end subroutine init_baroclinic
+@@ -1056,6 +1061,10 @@
+          endwhere
+       enddo
+ 
++
++      ! === Ocean current nudging ===
++      if (lcurr_nudge) call ocncurr_nudge_uv(iblock)
++      ! === End nudging ===
+ !-----------------------------------------------------------------------
+ !
+ !     note:  at this point UVEL(newtime) and VVEL(newtime) contain only 

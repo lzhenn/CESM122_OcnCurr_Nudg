@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# NetCDF / binary data
+*.nc
+*.nc4
+*.ieeer8
+*.ieeei4
+
+# OS / editor
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Build / run artifacts
+run/
+build/
+output/
+analysis/

@@ -1,0 +1,22 @@
+&ocn_curr_nudge_nml
+  ! Master switch. Set .false. to disable nudging without rebuilding.
+  lcurr_nudge      = .true.
+
+  ! Absolute path to netCDF climatology with variables:
+  !   UVEL_clim(nlat, nlon)  [cm/s]   on POP U-grid
+  !   VVEL_clim(nlat, nlon)  [cm/s]   on POP U-grid
+  ! Dimensions must match the POP2 grid of the run (e.g. 320x384 for gx1v6).
+  curr_nudge_file  = '<PATH_TO_YOUR_CLIM_NC>'
+
+  ! Relaxation timescale (days). Smaller = stronger nudging.
+  tau_nudge_days   = 30.0
+
+  ! Target region box (degrees). W/E in [0, 360), S/N in [-90, 90].
+  nudge_lon_w      = 100.0
+  nudge_lon_e      = 160.0
+  nudge_lat_s      = -20.0
+  nudge_lat_n      =  15.0
+
+  ! Cosine-smoothed buffer at all four edges (degrees).
+  nudge_buffer_deg =   5.0
+/
